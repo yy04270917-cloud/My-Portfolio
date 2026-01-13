@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="ja" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yamada Taro | Web Designer Portfolio</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- AOS Animation Library -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        main: '#2C3E50',    // Dark Blue
+                        accent: '#E74C3C',  // Red
+                        bgligAht: '#ECF0F1', // Light Gray
+                        darkbg: '#1a252f',  // Even darker for dark mode bg
+                    },
+                    fontFamily: {
+                        sans: ['"Noto Sans JP"', 'sans-serif'],
+                        heading: ['"Poppins"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Styles for nuances not covered by Tailwind utilities */
+        body {
+            font-family: 'Noto Sans JP', sans-serif;
+        }
+        h1, h2, h3, .heading-font {
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        /* Hero Pattern Background */
+        .hero-pattern {
+            background-color: #ECF0F1;
+            background-image: radial-gradient(#2C3E50 0.5px, transparent 0.5px), radial-gradient(#2C3E50 0.5px, #ECF0F1 0.5px);
+            background-size: 20px 20px;
+            background-position: 0 0, 10px 10px;
+            opacity: 0.1;
+        }
+        .dark .hero-pattern {
+            background-color: #1a252f;
+            background-image: radial-gradient(#ECF0F1 0.5px, transparent 0.5px), radial-gradient(#ECF0F1 0.5px, #1a252f 0.5px);
+            opacity: 0.05;
+        }
+
+        /* Abstract Blob Animation */
+        @keyframes blob {
+            0% { transform: translate(0px, 0px) scale(1); }
+            33% { transform: translate(30px, -50px) scale(1.1); }
+            66% { transform: translate(-20px, 20px) scale(0.9); }
+            100% { transform: translate(0px, 0px) scale(1); }
+        }
+        .animate-blob {
+            animation: blob 7s infinite;
+        }
+        .animation-delay-2000 {
+            animation-delay: 2s;
+        }
+        .animation-delay-4000 {
+            animation-delay: 4s;
+        }
+    </style>
+</head>
+<body class="bg-bglight text-main transition-colors duration-300 dark:bg-darkbg dark:text-gray-100">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 bg-bglight/90 dark:bg-darkbg/90 backdrop-blur-sm shadow-sm transition-colors duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo -->
+                <div class="flex-shrink-0">
+                    <a href="#" class="heading-font text-2xl font-bold tracking-tighter text-main dark:text-white">
+                        Yamada<span class="text-accent">.Design</span>
+                    </a>
+                </div>
+                
+                <!-- Desktop Menu -->
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-8">
+                        <a href="#about" class="hover:text-accent px-3 py-2 rounded-md text-sm font-medium transition-colors">About</a>
+                        <a href="#skills" class="hover:text-accent px-3 py-2 rounded-md text-sm font-medium transition-colors">Skills</a>
+                        <a href="#contact" class="hover:text-accent px-3 py-2 rounded-md text-sm font-medium transition-colors">Contact</a>
+                        
+                        <!-- Dark Mode Toggle -->
+                        <button id="theme-toggle" class="bg-gray-200 dark:bg-gray-700 p-2 rounded-full focus:outline-none transition-colors">
+                            <i class="fas fa-moon text-main dark:hidden"></i>
+                            <i class="fas fa-sun text-yellow-400 hidden dark:block"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Mobile menu button -->
+                <div class="md:hidden flex items-center">
+                    <button id="theme-toggle-mobile" class="mr-4 bg-gray-200 dark:bg-gray-700 p-2 rounded-full focus:outline-none transition-colors">
+                        <i class="fas fa-moon text-main dark:hidden"></i>
+                        <i class="fas fa-sun text-yellow-400 hidden dark:block"></i>
+                    </button>
+                    <button id="mobile-menu-btn" class="text-main dark:text-white hover:text-accent focus:outline-none">
+                        <i class="fas fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-bglight dark:bg-darkbg border-t dark:border-gray-700">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3 text-center">
+                <a href="#about" class="block hover:text-accent px-3 py-2 rounded-md text-base font-medium" onclick="toggleMobileMenu()">About</a>
+                <a href="#skills" class="block hover:text-accent px-3 py-2 rounded-md text-base font-medium" onclick="toggleMobileMenu()">Skills</a>
+                <a href="#contact" class="block hover:text-accent px-3 py-2 rounded-md text-base font-medium" onclick="toggleMobileMenu()">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative min-h-screen flex items-center justify-center pt-20 overflow-hidden">
+        <!-- Background Decor -->
+        <div class="absolute inset-0 hero-pattern z-0"></div>
+        <div class="absolute top-0 -left-4 w-72 h-72 bg-blue-200 dark:bg-blue-900 rounded-full mix-blend-multiply filter blur-xl opacity-70 animate-blob"></div>
+        <div class="absolute top-0 -right-4 w-72 h-72 bg-red-200 dark:bg-red-900 rounded-full mix-blend-multiply filter blur-xl opacity-70 animate-blob animation-delay-2000"></div>
+        <div class="absolute -bottom-8 left-20 w-72 h-72 bg-pink-200 dark:bg-indigo-900 rounded-full mix-blend-multiply filter blur-xl opacity-70 animate-blob animation-delay-4000"></div>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center" data-aos="fade-up" data-aos-duration="1000">
+            <h1 class="text-5xl md:text-7xl font-bold mb-6 text-main dark:text-white leading-tight">
+                Colors Logic,<br>
+                <span class="text-accent">Designs Magic.</span>
+            </h1>
+            <p class="mt-4 text-xl md:text-2xl text-gray-600 dark:text-gray-300 max-w-3xl mx-auto mb-10 leading-relaxed">
+                色彩検定の知識と確かなコーディング技術で<br class="hidden md:inline">
+                企業の想いを「伝わる」形に。<br>
+                CVR向上に貢献するWebデザインを提供します。
+            </p>
+            <div class="flex flex-col sm:flex-row justify-center gap-4">
+                <a href="#about" class="bg-accent hover:bg-red-600 text-white font-bold py-4 px-8 rounded-full shadow-lg transition transform hover:-translate-y-1">
+                    実績を見る
+                </a>
+                <a href="#contact" class="bg-transparent border-2 border-main dark:border-white text-main dark:text-white hover:bg-main hover:text-white dark:hover:bg-white dark:hover:text-main font-bold py-4 px-8 rounded-full shadow-lg transition transform hover:-translate-y-1">
+                    お問い合わせ
+                </a>
+            </div>
+        </div>
+        
+        <!-- Scroll Down Indicator -->
+        <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce">
+            <a href="#about" class="text-main dark:text-white opacity-50">
+                <i class="fas fa-chevron-down text-2xl"></i>
+            </a>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-24 bg-white dark:bg-gray-800 transition-colors duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <h2 class="text-3xl md:text-4xl font-bold text-main dark:text-white mb-4 heading-font">Who I am</h2>
+                <div class="w-20 h-1 bg-accent mx-auto rounded"></div>
+            </div>
+
+            <div class="flex flex-col md:flex-row items-center gap-12">
+                <!-- Profile Image -->
+                <div class="w-full md:w-1/3 flex justify-center" data-aos="fade-right">
+                    <div class="relative w-64 h-64 md:w-72 md:h-72">
+                        <div class="absolute inset-0 bg-accent rounded-full opacity-10 transform translate-x-3 translate-y-3"></div>
+                        <!-- Using an SVG placeholder for "Clean Casual Male Illustration" -->
+                        <div class="relative w-full h-full rounded-full overflow-hidden border-4 border-white dark:border-gray-700 shadow-xl bg-blue-50">
+                            <svg class="w-full h-full text-main" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M12 2C6.48 2 2 6.48 2 12C2 17.52 6.48 22 12 22C17.52 22 22 17.52 22 12C22 6.48 17.52 2 12 2ZM12 6C13.93 6 15.5 7.57 15.5 9.5C15.5 11.43 13.93 13 12 13C10.07 13 8.5 11.43 8.5 9.5C8.5 7.57 10.07 6 12 6ZM12 20.5C9.22 20.5 6.73 19.07 5.37 16.9C5.41 14.71 9.8 13.5 12 13.5C14.19 13.5 18.59 14.71 18.63 16.9C17.27 19.07 14.78 20.5 12 20.5Z" opacity="0.8"/>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bio Text -->
+                <div class="w-full md:w-2/3" data-aos="fade-left">
+                    <h3 class="text-2xl font-bold text-main dark:text-white mb-4">Web Designer / 山田 太郎</h3>
+                    <p class="text-gray-600 dark:text-gray-300 mb-6 leading-loose">
+                        はじめまして。都内の制作会社で3年間、企業のコーポレートサイトや商品LPの制作に従事し、現在はフリーランスとして活動しています。<br>
+                        クライアント様のビジネス目標を理解し、ただ美しいだけでなく、「結果」に繋がるデザインをご提案いたします。
+                    </p>
+                    
+                    <div class="bg-bglight dark:bg-gray-700 p-6 rounded-lg mb-6 border-l-4 border-accent">
+                        <h4 class="font-bold text-lg mb-2 text-main dark:text-white"><i class="fas fa-palette text-accent mr-2"></i>強み：色彩心理学に基づいた配色設計</h4>
+                        <p class="text-gray-600 dark:text-gray-300 text-sm">
+                            ただ綺麗だけでなく、色彩心理学に基づいた配色設計が得意です。「信頼感を与える青」「購買意欲をそそる赤」など、目的に合わせた色使いでビジネスの課題解決をサポートします。
+                        </p>
+                    </div>
+
+                    <div class="flex items-center space-x-2 text-sm text-gray-500 dark:text-gray-400">
+                        <i class="fas fa-heart text-accent"></i>
+                        <span>趣味：街中の看板の配色分析、カフェ巡り</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="py-24 bg-bglight dark:bg-darkbg transition-colors duration-300 relative">
+        <!-- Abstract Shape -->
+        <div class="absolute top-0 right-0 -mt-20 -mr-20 w-80 h-80 bg-main opacity-5 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <h2 class="text-3xl md:text-4xl font-bold text-main dark:text-white mb-4 heading-font">My Skills</h2>
+                <div class="w-20 h-1 bg-accent mx-auto rounded"></div>
+                <p class="mt-4 text-gray-600 dark:text-gray-400">デザインから実装まで一貫して対応可能です。</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Skill Card 1 -->
+                <div class="bg-white dark:bg-gray-800 p-8 rounded-2xl shadow-lg hover:shadow-2xl transition duration-300 transform hover:-translate-y-2" data-aos="fade-up" data-aos-delay="100">
+                    <div class="w-14 h-14 bg-red-100 dark:bg-red-900/30 rounded-lg flex items-center justify-center mb-6">
+                        <i class="fab fa-figma text-3xl text-accent"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-main dark:text-white mb-3">UI/UX Design</h3>
+                    <ul class="space-y-2 text-gray-600 dark:text-gray-300">
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2 text-xs"></i> Figma</li>
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2 text-xs"></i> Adobe XD</li>
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2 text-xs"></i> ワイヤーフレーム作成</li>
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2 text-xs"></i> プロトタイプ作成</li>
+                    </ul>
+                </div>
+
+                <!-- Skill Card 2 -->
+                <div class="bg-white dark:bg-gray-800 p-8 rounded-2xl shadow-lg hover:shadow-2xl transition duration-300 transform hover:-translate-y-2" data-aos="fade-up" data-aos-delay="200">
+                    <div class="w-14 h-14 bg-blue-100 dark:bg-blue-900/30 rounded-lg flex items-center justify-center mb-6">
+                        <i class="fas fa-swatchbook text-3xl text-main dark:text-blue-400"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-main dark:text-white mb-3">Graphic Design</h3>
+                    <ul class="space-y-2 text-gray-600 dark:text-gray-300">
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2 text-xs"></i> Photoshop</li>
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2 text-xs"></i> Illustrator</li>
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2 text-xs"></i> 色彩設計 (色彩検定保有)</li>
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2 text-xs"></i> ロゴ・バナー制作</li>
+                    </ul>
+                </div>
+
+                <!-- Skill Card 3 -->
+                <div class="bg-white dark:bg-gray-800 p-8 rounded-2xl shadow-lg hover:shadow-2xl transition duration-300 transform hover:-translate-y-2" data-aos="fade-up" data-aos-delay="300">
+                    <div class="w-14 h-14 bg-gray-100 dark:bg-gray-700 rounded-lg flex items-center justify-center mb-6">
+                        <i class="fas fa-code text-3xl text-gray-600 dark:text-gray-300"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-main dark:text-white mb-3">Coding</h3>
+                    <ul class="space-y-2 text-gray-600 dark:text-gray-300">
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2 text-xs"></i> HTML5 / CSS3</li>
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2 text-xs"></i> Tailwind CSS / Sass</li>
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2 text-xs"></i> JavaScript (jQuery)</li>
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2 text-xs"></i> WordPress構築</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-24 bg-white dark:bg-gray-800 transition-colors duration-300">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <h2 class="text-3xl md:text-4xl font-bold text-main dark:text-white mb-4 heading-font">Get in Touch</h2>
+                <div class="w-20 h-1 bg-accent mx-auto rounded"></div>
+                <p class="mt-6 text-gray-600 dark:text-gray-300">
+                    制作のご依頼、お見積り、その他ご相談はお気軽にどうぞ。<br>
+                    ２営業日以内に返信いたします。
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-5 gap-12">
+                <!-- Social Links -->
+                <div class="md:col-span-2 space-y-8 text-center md:text-left" data-aos="fade-right">
+                    <div>
+                        <h4 class="text-lg font-bold text-main dark:text-white mb-4">Connect with me</h4>
+                        <div class="flex flex-col space-y-4 items-center md:items-start">
+                            <a href="#" class="flex items-center group text-gray-600 dark:text-gray-300 hover:text-accent dark:hover:text-accent transition">
+                                <span class="w-10 h-10 rounded-full bg-bglight dark:bg-gray-700 flex items-center justify-center mr-3 group-hover:bg-accent group-hover:text-white transition">
+                                    <i class="fab fa-x-twitter"></i>
+                                </span>
+                                <span>X (Twitter)</span>
+                            </a>
+                            <a href="#" class="flex items-center group text-gray-600 dark:text-gray-300 hover:text-accent dark:hover:text-accent transition">
+                                <span class="w-10 h-10 rounded-full bg-bglight dark:bg-gray-700 flex items-center justify-center mr-3 group-hover:bg-accent group-hover:text-white transition">
+                                    <i class="fab fa-instagram"></i>
+                                </span>
+                                <span>Instagram</span>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="p-6 bg-bglight dark:bg-gray-700 rounded-lg">
+                        <p class="text-sm text-gray-500 dark:text-gray-400">
+                            デザインのインスピレーションや<br>日々の気づきを発信しています。
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Contact Form -->
+                <div class="md:col-span-3" data-aos="fade-left">
+                    <form onsubmit="event.preventDefault(); alert('送信デモ：お問い合わせありがとうございます。');" class="space-y-6">
+                        <div>
+                            <label for="name" class="block text-sm font-medium text-main dark:text-gray-300 mb-2">お名前</label>
+                            <input type="text" id="name" name="name" required
+                                class="w-full px-4 py-3 rounded-lg bg-gray-50 dark:bg-gray-700 border border-gray-200 dark:border-gray-600 focus:border-accent focus:ring-2 focus:ring-accent/20 outline-none transition-colors dark:text-white">
+                        </div>
+                        <div>
+                            <label for="email" class="block text-sm font-medium text-main dark:text-gray-300 mb-2">メールアドレス</label>
+                            <input type="email" id="email" name="email" required
+                                class="w-full px-4 py-3 rounded-lg bg-gray-50 dark:bg-gray-700 border border-gray-200 dark:border-gray-600 focus:border-accent focus:ring-2 focus:ring-accent/20 outline-none transition-colors dark:text-white">
+                        </div>
+                        <div>
+                            <label for="message" class="block text-sm font-medium text-main dark:text-gray-300 mb-2">お問い合わせ内容</label>
+                            <textarea id="message" name="message" rows="4" required
+                                class="w-full px-4 py-3 rounded-lg bg-gray-50 dark:bg-gray-700 border border-gray-200 dark:border-gray-600 focus:border-accent focus:ring-2 focus:ring-accent/20 outline-none transition-colors dark:text-white"></textarea>
+                        </div>
+                        <button type="submit" class="w-full bg-main dark:bg-white text-white dark:text-main hover:bg-opacity-90 font-bold py-4 rounded-lg shadow-lg transition transform hover:-translate-y-1">
+                            送信する
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-main dark:bg-black text-white py-8 transition-colors duration-300">
+        <div class="max-w-7xl mx-auto px-4 text-center">
+            <p class="text-gray-400 text-sm">&copy; 2024 Yamada Taro. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        // Initialize AOS Animation
+        AOS.init({
+            once: true,
+            offset: 100,
+            duration: 800,
+            easing: 'ease-out-cubic',
+        });
+
+        // Dark Mode Logic
+        const themeToggleBtn = document.getElementById('theme-toggle');
+        const themeToggleMobile = document.getElementById('theme-toggle-mobile');
+        
+        // Check for saved user preference
+        if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.documentElement.classList.add('dark');
+        } else {
+            document.documentElement.classList.remove('dark');
+        }
+
+        function toggleTheme() {
+            if (document.documentElement.classList.contains('dark')) {
+                document.documentElement.classList.remove('dark');
+                localStorage.theme = 'light';
+            } else {
+                document.documentElement.classList.add('dark');
+                localStorage.theme = 'dark';
+            }
+        }
+
+        themeToggleBtn.addEventListener('click', toggleTheme);
+        themeToggleMobile.addEventListener('click', toggleTheme);
+
+        // Mobile Menu Logic
+        const btn = document.getElementById('mobile-menu-btn');
+        const menu = document.getElementById('mobile-menu');
+
+        btn.addEventListener('click', () => {
+            menu.classList.toggle('hidden');
+        });
+
+        function toggleMobileMenu() {
+            menu.classList.add('hidden');
+        }
+    </script>
+</body>
+</html>
